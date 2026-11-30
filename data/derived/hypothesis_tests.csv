@@ -1,0 +1,6 @@
+hypothesis,claim,test,n,estimate,effect,p,robustness,p_bonferroni,significant_at_0.05_after_bonferroni
+H1,Classics are rated higher than fantasy,"Mann-Whitney U, one-sided",19 vs 31,medians 9.1 vs 8.5,0.75,0.00152,"without Wheel of Time: n = 19 vs 19, medians 9.1 vs 9.1, p = 0.1037",0.0076,True
+H2,More books per month in summer (Jun-Aug),"randomisation test on 47 months, one-sided",12 summer vs 35 other months,+0.73 books/month,0.73,0.0148,"exploratory Jun-Sep window (chosen after seeing the EDA): +0.88 books/month, p = 0.0012",0.074,False
+H3,Same kind of book read back-to-back more than chance,"randomisation test on reading order (10,000 shuffles), one-sided","96 books, 95 consecutive pairs",20 same-kind pairs vs 22.4 expected,0.89,0.77342,"ignoring pairs from the same series: 18 vs 20.4 expected, p = 0.7727",1.0,False
+H4,Turkish originals vs translations differ in rating,"Mann-Whitney U, two-sided",4 vs 58,medians 8.95 vs 8.7,0.55,0.74126,"only 4 rated Turkish originals: very low power, a null result says little",1.0,False
+H5,Older works get different ratings,"Spearman correlation, two-sided",65 books,rho = 0.20,0.2,0.1065,"age is tangled with 'classic': without classics rho = -0.24, p = 0.11",0.5325,False

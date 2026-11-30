@@ -1,0 +1,11 @@
+title,page_count,note
+Anna Karenina,864,API median 118 (abridged/odd editions); Claude estimate from a common full edition
+Savaş ve Barış I,648,API median for the whole work was 696 (abridged editions); full ~1296 split in two; Claude estimate
+Savaş ve Barış II,648,see Savaş ve Barış I
+Büyük Av (Zaman Çarkı 2),681,API matched only part 1 of a split edition; Claude estimate
+Kılıçtan Taç (Zaman Çarkı 7),684,API matched only part 1 of a split edition; Claude estimate
+Kapital Cilt 1,1152,API median 304 looks like an abridged edition; Claude estimate (Penguin edition)
+Yeraltından Notlar,136,API median 76 too low; Claude estimate from a common edition
+Sissoylu: Son İmparatorluk,541,not found by API; Claude estimate (first edition)
+Tudor: The Family Story,528,not found by API; Claude estimate
+Kızıl Çar'ın Sarayı,785,not found by API; Claude estimate

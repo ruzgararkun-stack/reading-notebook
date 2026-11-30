@@ -1,0 +1,97 @@
+year,month,title,author,rating10,category,subgenre,read_language,author_country,original_language,series
+2023,1,Gurur ve Önyargı,Jane Austen,9.2,Roman,Klasik,Türkçe (çeviri),Birleşik Krallık,İngilizce,
+2023,1,Uygarlık Tarihi,Server Tanilli,,Kurgu dışı,Tarih,Türkçe (orijinal),Türkiye,Türkçe,
+2023,1,Tek Derste İktisat,Henry Hazlitt,,Kurgu dışı,Ekonomi,Türkçe (çeviri),ABD,İngilizce,
+2023,2,Dünyanın Gözü (Zaman Çarkı 1),Robert Jordan,8.0,Roman,Fantastik,Türkçe (çeviri),ABD,İngilizce,Zaman Çarkı
+2023,2,Aynalar Cehennemi ve Diğer Öyküler,Edogawa Rampo,7.2,Öykü,Gerilim/korku,Türkçe (çeviri),Japonya,Japonca,
+2023,3,Taht Oyunları,George R. R. Martin,9.3,Roman,Fantastik,Türkçe (çeviri),ABD,İngilizce,Buz ve Ateşin Şarkısı
+2023,4,Suç ve Ceza,Fyodor Dostoyevski,9.5,Roman,Klasik,Türkçe (çeviri),Rusya,Rusça,
+2023,4,Görünmeyen Ekonomist,Tim Harford,,Kurgu dışı,Ekonomi,Türkçe (çeviri),Birleşik Krallık,İngilizce,
+2023,5,Parlayan Sözler 1. Cilt,Brandon Sanderson,8.8,Roman,Fantastik,Türkçe (çeviri),ABD,İngilizce,Fırtınaışığı Arşivi
+2023,5,Kusursuz Tanık,Ashley Elston,,Roman,Gerilim/korku,Türkçe (çeviri),ABD,İngilizce,
+2023,6,Tutunamayanlar,Oğuz Atay,9.4,Roman,Modern/çağdaş edebiyat,Türkçe (orijinal),Türkiye,Türkçe,
+2023,6,Parlayan Sözler 2. Cilt,Brandon Sanderson,9.2,Roman,Fantastik,Türkçe (çeviri),ABD,İngilizce,Fırtınaışığı Arşivi
+2023,7,Ay Bahçeleri,Steven Erikson,8.7,Roman,Fantastik,Türkçe (çeviri),Kanada,İngilizce,Malazan
+2023,7,Kızıl Yükseliş,Pierce Brown,8.0,Roman,Bilimkurgu,Türkçe (çeviri),ABD,İngilizce,Kızıl Yükseliş
+2023,7,Hamlet,William Shakespeare,9.6,Tiyatro,Klasik,Türkçe (çeviri),Birleşik Krallık,İngilizce,
+2023,8,Middlemarch,George Eliot,9.3,Roman,Klasik,Türkçe (çeviri),Birleşik Krallık,İngilizce,
+2023,8,Steelheart,Brandon Sanderson,8.2,Roman,Fantastik,Türkçe (çeviri),ABD,İngilizce,Reckoners
+2023,8,Yeraltından Notlar,Fyodor Dostoyevski,9.1,Roman,Klasik,Türkçe (çeviri),Rusya,Rusça,
+2023,9,Büyük Av (Zaman Çarkı 2),Robert Jordan,8.3,Roman,Fantastik,Türkçe (çeviri),ABD,İngilizce,Zaman Çarkı
+2023,9,Muhteşem Gatsby,F. Scott Fitzgerald,9.0,Roman,Klasik,Türkçe (çeviri),ABD,İngilizce,
+2023,10,Yenidendoğan Ejder (Zaman Çarkı 3),Robert Jordan,8.5,Roman,Fantastik,Türkçe (çeviri),ABD,İngilizce,Zaman Çarkı
+2023,10,Velinimet Efendi Karl Marx,Deniz Yılmaz,,Kurgu dışı,Siyaset,Türkçe (orijinal),Türkiye,Türkçe,
+2023,11,Dar Koridor,Daron Acemoğlu & James A. Robinson,,Kurgu dışı,Siyaset,Türkçe (çeviri),ABD?,İngilizce,
+2023,12,Genç Stalin,Simon Sebag Montefiore,8.6,Kurgu dışı,Biyografi,Türkçe (çeviri),Birleşik Krallık,İngilizce,
+2023,12,Tudor: The Family Story,Leanda de Lisle,7.9,Kurgu dışı,Tarih,İngilizce (orijinal),Birleşik Krallık,İngilizce,
+2024,1,Asıldıktan Sonra,Joe Abercrombie,8.5,Roman,Fantastik,Türkçe (çeviri),Birleşik Krallık,İngilizce,İlk Yasa
+2024,2,Kırmızı ve Siyah,Stendhal,8.3,Roman,Klasik,Türkçe (çeviri),Fransa,Fransızca,
+2024,2,Troçki I,Isaac Deutscher,,Kurgu dışı,Biyografi,Türkçe (çeviri),Birleşik Krallık?,İngilizce,Troçki
+2024,3,Gölge Yükseliyor (Zaman Çarkı 4),Robert Jordan,8.4,Roman,Fantastik,Türkçe (çeviri),ABD,İngilizce,Zaman Çarkı
+2024,4,Göğün Ateşleri (Zaman Çarkı 5),Robert Jordan,8.3,Roman,Fantastik,Türkçe (çeviri),ABD,İngilizce,Zaman Çarkı
+2024,4,Örneklerle Kolay Ekonomi,Mahfi Eğilmez,,Kurgu dışı,Ekonomi,Türkçe (orijinal),Türkiye,Türkçe,
+2024,5,Bilge Adamın Korkusu,Patrick Rothfuss,9.2,Roman,Fantastik,Türkçe (çeviri),ABD,İngilizce,Kral Katili Güncesi
+2024,5,Rüzgarın Adı,Patrick Rothfuss,8.4,Roman,Fantastik,Türkçe (çeviri),ABD,İngilizce,Kral Katili Güncesi
+2024,6,Savaş ve Barış I,Lev Tolstoy,9.8,Roman,Klasik,Türkçe (çeviri),Rusya,Rusça,Savaş ve Barış
+2024,6,Altın Oğul,Pierce Brown,8.5,Roman,Bilimkurgu,Türkçe (çeviri),ABD,İngilizce,Kızıl Yükseliş
+2024,6,Bütün Şiirleri,T. S. Eliot,,Şiir,Şiir,Türkçe (çeviri),Birleşik Krallık?,İngilizce,
+2024,6,Bir İdam Mahkûmunun Son Günü,Victor Hugo,8.2,Roman,Klasik,Türkçe (çeviri),Fransa,Fransızca,
+2024,7,Savaş ve Barış II,Lev Tolstoy,9.6,Roman,Klasik,Türkçe (çeviri),Rusya,Rusça,Savaş ve Barış
+2024,7,Oathbringer 1. Cilt,Brandon Sanderson,9.1,Roman,Fantastik,Türkçe (çeviri),ABD,İngilizce,Fırtınaışığı Arşivi
+2024,7,"İki, Üç, Daha Fazla Vietnam",Che Guevara,,Kurgu dışı,Siyaset,Türkçe (çeviri),Arjantin,İspanyolca,
+2024,8,Kralların Çarpışması,George R. R. Martin,9.2,Roman,Fantastik,Türkçe (çeviri),ABD,İngilizce,Buz ve Ateşin Şarkısı
+2024,8,Oathbringer 2. Cilt,Brandon Sanderson,9.2,Roman,Fantastik,Türkçe (çeviri),ABD,İngilizce,Fırtınaışığı Arşivi
+2024,9,Frankenstein,Mary Shelley,9.0,Roman,Klasik,Türkçe (çeviri),Birleşik Krallık,İngilizce,
+2024,9,Doğal İktisat,Robert H. Frank,,Kurgu dışı,Ekonomi,Türkçe (çeviri),ABD,İngilizce,
+2024,9,Fantastes,George MacDonald,,Roman,Fantastik,Türkçe (çeviri),Birleşik Krallık,İngilizce,
+2024,9,Romeo ve Juliet,William Shakespeare,,Tiyatro,Klasik,Türkçe (çeviri),Birleşik Krallık,İngilizce,
+2024,9,Macbeth,William Shakespeare,9.0,Tiyatro,Klasik,Türkçe (çeviri),Birleşik Krallık,İngilizce,
+2024,10,Osmanlı Tarihi,Alphonse de Lamartine,,Kurgu dışı,Tarih,Türkçe (çeviri),Fransa,Fransızca,
+2024,10,İki Şehrin Hikâyesi,Charles Dickens,8.9,Roman,Klasik,Türkçe (çeviri),Birleşik Krallık,İngilizce,
+2024,11,Kaos Lordu (Zaman Çarkı 6),Robert Jordan,7.9,Roman,Fantastik,Türkçe (çeviri),ABD,İngilizce,Zaman Çarkı
+2025,1,Sissoylu: Son İmparatorluk,Brandon Sanderson,8.2,Roman,Fantastik,Türkçe (çeviri),ABD,İngilizce,Sissoylu
+2025,1,The Hunted,L.A. Banks,,Roman,Fantastik,İngilizce (orijinal),ABD,İngilizce,Vampir Avcısı?
+2025,2,Kılıçtan Taç (Zaman Çarkı 7),Robert Jordan,7.7,Roman,Fantastik,Türkçe (çeviri),ABD,İngilizce,Zaman Çarkı
+2025,2,Satranç,Stefan Zweig,9.2,Roman,Klasik,Türkçe (çeviri),Avusturya,Almanca,
+2025,3,Hançer Yolu (Zaman Çarkı 8),Robert Jordan,7.4,Roman,Fantastik,Türkçe (çeviri),ABD,İngilizce,Zaman Çarkı
+2025,4,Anna Karenina,Lev Tolstoy,9.9,Roman,Klasik,Türkçe (çeviri),Rusya,Rusça,
+2025,5,Sabah Yıldızı,Pierce Brown,8.5,Roman,Bilimkurgu,Türkçe (çeviri),ABD,İngilizce,Kızıl Yükseliş
+2025,5,Cehennemlik Yürek,Clive Barker,8.3,Roman,Gerilim/korku,Türkçe (çeviri),Birleşik Krallık,İngilizce,
+2025,5,Othello,William Shakespeare,,Tiyatro,Klasik,Türkçe (çeviri),Birleşik Krallık,İngilizce,
+2025,5,Julius Caesar,William Shakespeare,,Tiyatro,Klasik,Türkçe (çeviri),Birleşik Krallık,İngilizce,
+2025,6,Kapital Cilt 1,Karl Marx,,Kurgu dışı,Ekonomi,Türkçe (çeviri),Almanya,Almanca,
+2025,6,Kışın Yüreği (Zaman Çarkı 9),Robert Jordan,7.6,Roman,Fantastik,Türkçe (çeviri),ABD,İngilizce,Zaman Çarkı
+2025,7,A Feast for Crows,George R. R. Martin,9.6,Roman,Fantastik,İngilizce (orijinal),ABD,İngilizce,Buz ve Ateşin Şarkısı
+2025,7,Türk Solu,Hüseyin Anıl,,Kurgu dışı,Siyaset,Türkçe (orijinal),Türkiye,Türkçe,
+2025,7,Oyunlarla Yaşayanlar,Oğuz Atay,8.2,Tiyatro,Modern/çağdaş edebiyat,Türkçe (orijinal),Türkiye,Türkçe,
+2025,8,Kargalar Meclisi,Leigh Bardugo,,Roman,Fantastik,Türkçe (çeviri),ABD,İngilizce,Kargalar
+2025,8,Emma,Jane Austen,9.3,Roman,Klasik,Türkçe (çeviri),Birleşik Krallık,İngilizce,
+2025,8,Martin Eden,Jack London,9.1,Roman,Klasik,Türkçe (çeviri),ABD,İngilizce,
+2025,9,Kızıl Çar'ın Sarayı,Simon Sebag Montefiore,8.2,Kurgu dışı,Tarih,Türkçe (çeviri),Birleşik Krallık,İngilizce,
+2025,9,Patlayan Kuyrukluyıldızlar: Ekspresyonist Öyküler,(yazar belirsiz),,Öykü,Modern/çağdaş edebiyat,Türkçe (çeviri),Almanya?,Almanca,
+2025,10,Kralların Son Çaresi,Joe Abercrombie,9.7,Roman,Fantastik,Türkçe (çeviri),Birleşik Krallık,İngilizce,İlk Yasa
+2025,10,José Mourinho,Robert Beasley,,Kurgu dışı,Biyografi,Türkçe (çeviri),Birleşik Krallık?,İngilizce,
+2025,11,Savaş Ritmi 1. Cilt,Brandon Sanderson,9.1,Roman,Fantastik,Türkçe (çeviri),ABD,İngilizce,Fırtınaışığı Arşivi
+2025,11,Sevgiliye Mektuplar,Rosa Luxemburg,,Kurgu dışı,Mektup,Türkçe (çeviri),Almanya?,Almanca,
+2025,11,Üç Ölüm,Lev Tolstoy,8.6,Öykü,Klasik,Türkçe (çeviri),Rusya,Rusça,
+2025,12,Savaş Ritmi 2. Cilt,Brandon Sanderson,9.3,Roman,Fantastik,Türkçe (çeviri),ABD,İngilizce,Fırtınaışığı Arşivi
+2025,12,Maymunlar Gezegeni,Pierre Boulle,,Roman,Bilimkurgu,Türkçe (çeviri),Fransa,Fransızca,
+2026,1,Troçki II,Isaac Deutscher,,Kurgu dışı,Biyografi,Türkçe (çeviri),Birleşik Krallık?,İngilizce,Troçki
+2026,1,Benim Adım Kırmızı,Orhan Pamuk,9.0,Roman,Modern/çağdaş edebiyat,Türkçe (orijinal),Türkiye,Türkçe,
+2026,2,Babil,R.F. Kuang,8.7,Roman,Fantastik,Türkçe (çeviri),ABD,İngilizce,
+2026,3,Alacakaranlık Kavşağı (Zaman Çarkı 10),Robert Jordan,7.8,Roman,Fantastik,Türkçe (çeviri),ABD,İngilizce,Zaman Çarkı
+2026,3,Beyaz Zambaklar Ülkesinde,Grigoriy Petrov,8.3,Kurgu dışı,Toplum,Türkçe (çeviri),Rusya,Rusça,
+2026,4,Tehlikeli Oyunlar,Oğuz Atay,8.9,Roman,Modern/çağdaş edebiyat,Türkçe (orijinal),Türkiye,Türkçe,
+2026,5,Düş Hançeri (Zaman Çarkı 11),Robert Jordan,7.9,Roman,Fantastik,Türkçe (çeviri),ABD,İngilizce,Zaman Çarkı
+2026,6,Kapital ve İdeoloji,Thomas Piketty,,Kurgu dışı,Ekonomi,Türkçe (çeviri),Fransa,Fransızca,
+2026,6,Viagra Günlükleri,Barbara Rose Brooker,,Roman,Modern/çağdaş edebiyat,Türkçe (çeviri),ABD,İngilizce,
+2026,7,Gizli Tarih,Donna Tartt,,Roman,Modern/çağdaş edebiyat,Türkçe (çeviri),ABD,İngilizce,
+2026,7,Demir Altın,Pierce Brown,,Roman,Bilimkurgu,Türkçe (çeviri),ABD,İngilizce,Kızıl Yükseliş
+2026,8,A Dance with Dragons,George R. R. Martin,8.7,Roman,Fantastik,İngilizce (orijinal),ABD,İngilizce,Buz ve Ateşin Şarkısı
+2026,8,Sarı Yüz,R.F. Kuang,9.2,Roman,Modern/çağdaş edebiyat,Türkçe (çeviri),ABD,İngilizce,
+2026,9,Şeytanlar,Joe Abercrombie,8.0,Roman,Fantastik,Türkçe (çeviri),Birleşik Krallık,İngilizce,
+2026,9,Kan Meridyeni,Cormac McCarthy,9.7,Roman,Modern/çağdaş edebiyat,Türkçe (çeviri),ABD,İngilizce,
+2026,10,Ecinniler,Fyodor Dostoyevski,9.1,Roman,Klasik,Türkçe (çeviri),Rusya,Rusça,
+2026,10,Kral Lear,William Shakespeare,,Tiyatro,Klasik,Türkçe (çeviri),Birleşik Krallık,İngilizce,
+2026,11,Fırtına Toplanıyor (Zaman Çarkı 12),Robert Jordan & Brandon Sanderson,8.4,Roman,Fantastik,Türkçe (çeviri),ABD,İngilizce,Zaman Çarkı
+2026,11,İnsan Nedir?,Mark Twain,,Kurgu dışı,Deneme,Türkçe (çeviri),ABD,İngilizce,

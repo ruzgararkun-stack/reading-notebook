@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Four shelves of reading</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;0,7..72,700;1,7..72,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a reader's notebook turned into evidence — warm, plain, exact.
+   IDEA: the page is a bookcase; every book from the notebook stands on the shelf of its year.
+   PICTURE: four shelves of 96 spines, height = length, colour = kind (or rating, on a toggle).
+   COLOUR and TYPE: white paper, walnut shelves, spines in a validated categorical palette; Literata throughout.
+   LAYOUT: title, then the bookcase full width; findings follow as calm sections, each with one figure. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#16130f);--ink:light-dark(#1d1a17,#efe9e1);--ink2:light-dark(#6b625a,#a99f94);
+  --wood:light-dark(#4a3426,#7a5a43);--rule:light-dark(#e6e1db,#2e2822);--panel:light-dark(#f7f4f0,#201b16);
+  --fantasy:#257de0;--classics:#f47230;--nonfiction:#00b894;--modern:#f2a600;--scifi:#ee7fac;--other:#9aa0a6}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Literata,Georgia,serif;overflow-x:clip}
+h1,h2,h3{font-weight:700;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(26px,3.2vw,36px);margin-bottom:.5em}h3{font-size:19px}
+p{margin:0 0 1em;max-width:68ch}.small{font-size:14px;color:var(--ink2)}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin-inline:auto}
+.intro{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:2rem;align-items:end;margin-bottom:1.6rem}
+.intro p{margin:0}
+.case{border-inline:10px solid var(--wood);border-top:10px solid var(--wood);background:var(--panel);padding:0 10px}
+.shelf{display:grid;grid-template-columns:4.2rem minmax(0,1fr);align-items:end;border-bottom:10px solid var(--wood);padding-top:18px}
+.yr{font-weight:700;font-size:15px;padding-bottom:8px;color:var(--ink2)}
+.row{display:flex;align-items:flex-end;gap:2px;overflow-x:auto;padding-bottom:0;scrollbar-width:thin}
+.sp{flex:0 0 auto;width:clamp(12px,1.9vw,24px);border-radius:2px 2px 0 0;background-image:linear-gradient(to bottom,transparent 9%,rgba(255,255,255,.4) 9% 11%,transparent 11% 84%,rgba(0,0,0,.2) 84% 86%,transparent 86%);cursor:pointer;position:relative;border:0;padding:0;
+  box-shadow:inset -3px 0 0 rgba(0,0,0,.14),inset 2px 0 0 rgba(255,255,255,.25);transition:transform .15s}
+.sp:hover,.sp:focus-visible,.sp.on{transform:translateY(-6px)}
+.sp:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.sp.nopages{opacity:.45}
+.sp.unrated{background-color:transparent!important;background-image:none;box-shadow:inset 0 0 0 2px var(--other)}
+.gap{flex:0 0 5px}
+.under{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1rem 2rem;align-items:start;margin-top:1rem}
+.read{min-height:5.2rem;border-left:3px solid var(--wood);padding-left:.9rem}
+.read b{font-size:19px}
+.legend{display:flex;flex-wrap:wrap;gap:.3rem .9rem;font-size:14px;color:var(--ink2);margin-top:.5rem}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:.35rem;vertical-align:-1px}
+.toggle{display:flex;border:1px solid var(--rule);border-radius:8px;overflow:hidden}
+.toggle button{font:inherit;font-size:15px;background:transparent;color:var(--ink);border:0;padding:0 1rem;min-height:44px;cursor:pointer}
+.toggle button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.toggle button:focus-visible{outline:3px solid var(--classics);outline-offset:-3px}
+.facts{display:flex;flex-wrap:wrap;gap:1rem 2.6rem;margin-top:1.6rem;padding-top:1rem;border-top:1px solid var(--rule)}
+.facts div{font-size:14px;color:var(--ink2)}.facts b{display:block;font-size:28px;color:var(--ink);line-height:1.1}
+section.band{border-top:1px solid var(--rule)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:2.4rem;align-items:start}
+figure{margin:0}.wrap>figure{margin-top:1.6rem}figure img{width:100%;height:auto;display:block;border-radius:6px;background:#fff}
+figcaption{font-size:14px;color:var(--ink2);margin-top:.5rem}
+.verdict{display:inline-block;font-size:14px;padding:.1rem .55rem;border-radius:5px;border:1px solid var(--ink);margin-bottom:.6rem}
+.verdict.no{border-style:dashed;color:var(--ink2);border-color:var(--ink2)}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:.5rem .4rem;border-bottom:1px solid var(--rule);vertical-align:top}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+@media(max-width:860px){.intro,.two,.under{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.shelf{grid-template-columns:2.8rem minmax(0,1fr)}.yr{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.sp{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="band"><div class="wrap">
+  <div class="intro">
+    <h1>Four years of a reading notebook, shelved</h1>
+    <p>Since January 2023 I have written down every book I finished, month by month, with a score out of 100. Here are all 96 of them, then what the notebook says about me as a reader.</p>
+  </div>
+  <div class="case" id="case" aria-label="Bookcase: one shelf per year, one spine per book, height proportional to the book's length"></div>
+  <div class="under">
+    <div>
+      <div class="read" id="read" aria-live="polite"><span class="small">Each spine is a book, in the order I read it. Taller means longer. Hover, tap or tab to a spine.</span></div>
+      <div class="legend" id="legend"></div>
+    </div>
+    <div class="toggle" role="group" aria-label="Colour the spines by">
+      <button id="byKind" aria-pressed="true">Colour by kind</button>
+      <button id="byRating" aria-pressed="false">Colour by my rating</button>
+    </div>
+  </div>
+  <div class="facts" id="facts"></div>
+</div></header>
+
+<main>
+<section class="band"><div class="wrap two">
+  <div>
+    <h2>A steady habit, with a summer swell</h2>
+    <p id="habit"></p>
+    <p>June to September averages 2.5–2.8 books a month; March averages 1.2. Whether that is more than chance depends on a choice I had to make before testing. I fixed "summer" as June–August in advance: that difference (<span id="h2est"></span>) does not survive the correction for five tests (<span id="h2p"></span>).</p>
+    <p>The chart suggests June–September instead, and with that window the test passes easily (<span id="h2rob"></span>). But that window was chosen after looking at the data, which is exactly the forking path a test is meant to guard against. It stays in the report as exploratory.</p>
+    <span class="verdict no">Not significant after correction</span>
+  </div>
+  <figure><img src="figures/eda_2_seasonality.png" alt="Average books finished per calendar month; June to September highest at 2.5 to 2.8, March lowest at 1.2."><figcaption>Average number of books finished in each calendar month, 2023–2026.</figcaption></figure>
+</div>
+<div class="wrap" style="margin-top:2rem"><figure><img src="figures/eda_1_timeline.png" alt="Books and pages finished each month from January 2023 to November 2026; one month, December 2024, has none."></figure></div>
+</section>
+
+<section class="band"><div class="wrap">
+  <div>
+    <h2>Classics beat fantasy, except they don't</h2>
+    <p>My ratings are generous: median 8.7 out of 10, and nothing below 7.2. Within that narrow band, classics score a median 9.1 and fantasy 8.5, and the one-sided Mann-Whitney test agrees (<span id="h1p"></span>).</p>
+    <p>Then I took out one series. Eleven of the 31 rated fantasy books are <em>The Wheel of Time</em>, and they are not independent of each other. Without them fantasy's median is 9.1, the same as the classics, and the difference is no longer significant (<span id="h1rob"></span>).</p>
+    <p>So I do not rate fantasy lower. I rate the middle of one fourteen-book series lower.</p>
+    <span class="verdict">Significant, but driven by one series</span>
+  </div>
+  <figure><img src="figures/eda_3_ratings.png" alt="Left: histogram of 65 ratings, median 8.7. Right: ratings by kind; classics and modern literary median 9.1, fantasy 8.5."></figure>
+</div>
+<div class="wrap two" style="margin-top:2rem">
+  <div>
+    <h3>The slog, in data</h3>
+    <p>Wheel of Time readers call books 7–10 "the slog". My scores fall from 8.5 at book 3 to 7.4 at book 8, then climb back to 8.4 at book 12, the first one Brandon Sanderson finished. A U-shape like this is a real pattern that a correlation barely registers (Spearman ρ = −0.39, not significant): always plot before you correlate.</p>
+  </div>
+  <figure><img src="figures/eda_4_wheel_of_time.png" alt="Ratings of Wheel of Time books 1 to 12: rising to 8.5 at book 3, falling to 7.4 at book 8, back to 8.4 at book 12."></figure>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div>
+    <h2>No genre streaks</h2>
+    <p>I expected to binge: one fantasy after another, then a run of classics. To test it I counted how often two books in a row are the same kind (fantasy, classics, modern literary, sci-fi, non-fiction, other), then shuffled my reading order 10,000 times to see what chance alone produces.</p>
+    <p id="h3text"></p>
+    <span class="verdict no">Not significant</span>
+  </div>
+  <figure><img src="figures/test_randomisation.png" alt="Two histograms of 10,000 shuffles. Left: summer effect, observed value in the right tail. Right: same-kind consecutive pairs, observed value slightly below the centre."><figcaption>Grey: what 10,000 random shuffles produce. Orange: what I actually did.</figcaption></figure>
+</div></section>
+
+<section class="band"><div class="wrap two">
+  <div>
+    <h2>English authors, Turkish pages</h2>
+    <p>71% of the books were written in English, yet I read all but four of them in Turkish translation. Only eight are Turkish originals, four of them rated, so comparing originals with translations (<span id="h4est"></span>) has almost no power. The test finds nothing (<span id="h4p"></span>), and with four books that says very little.</p>
+    <h3 style="margin-top:1.4rem">Old books, and a sign that flips</h3>
+    <p>Older works seem to score a little higher (ρ = +0.20, not significant). But age is tangled with being a classic: without the classics the correlation turns negative (ρ = −0.24). A confounder can reverse the sign of a relationship.</p>
+  </div>
+  <figure><img src="figures/eda_7_author_countries.png" alt="Books by author's country: USA 44, UK 24, Turkey 8, Russia 8, France 5, Germany 3, and one each from Japan, Canada, Argentina and Austria."></figure>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div>
+    <h2>The ratings I never gave</h2>
+    <p>A third of the books have no score, and I did not invent any. The gaps are not random: 88% of novels are rated but only 19% of non-fiction (Fisher's exact test, p ≈ 9×10⁻⁹), and I rate a little less often each year.</p>
+    <p>Missingness that depends on a recorded column (the kind of book) rules out "missing completely at random" and fits "missing at random". It also means every rating result here is about fiction, mostly novels.</p>
+  </div>
+  <figure><img src="figures/eda_5_missing_ratings.png" alt="Share of books with a rating by kind: novels 88%, stories 67%, drama 43%, non-fiction 19%, poetry 0%; by year 76%, 68%, 63%, 63%."></figure>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>All five tests</h2>
+  <p class="small">Directions fixed before testing. Bonferroni correction over five tests: each needs p &lt; 0.01.</p>
+  <div class="scroll"><table id="tests"><thead><tr><th>Question</th><th>Test</th><th>Result</th><th>p (corrected)</th><th>Robustness check</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<section class="band"><div class="wrap two">
+  <div>
+    <h2>How the data was made</h2>
+    <p>The log is my own: a paper notebook since January 2023, typed up by hand. Kind, series, author's country and original language were added by hand. Each work's length comes from Open Library (median pages over its editions, found by the original title); ten lengths that the API got wrong or could not find are estimates, marked in the data, and five books have no length. First publication years were entered by hand; thirteen are uncertain and marked.</p>
+  </div>
+  <div>
+    <h3>Limits</h3>
+    <p>One reader, 96 books, 65 ratings in a narrow band. Lengths describe the work, not the edition I held. Reading order within a month is the order in the notebook. Rating results cover fiction only, because non-fiction is rarely rated.</p>
+    <p class="small">DSA 210 term project. Code, data and every number on this page: README and data/ in this repository.</p>
+  </div>
+</div></section>
+</main>
+
+<script id="data" type="application/json">{"books": [{"i": 0, "year": 2023, "month": 1, "title": "Gurur ve Önyargı", "author": "Jane Austen", "kind": "Classics", "pages": 351, "rating": 9.2, "first": 1813}, {"i": 1, "year": 2023, "month": 1, "title": "Uygarlık Tarihi", "author": "Server Tanilli", "kind": "Non-fiction", "pages": 572, "rating": null, "first": 1981}, {"i": 2, "year": 2023, "month": 1, "title": "Tek Derste İktisat", "author": "Henry Hazlitt", "kind": "Non-fiction", "pages": 205, "rating": null, "first": 1946}, {"i": 3, "year": 2023, "month": 2, "title": "Dünyanın Gözü (Zaman Çarkı 1)", "author": "Robert Jordan", "kind": "Fantasy", "pages": 782, "rating": 8.0, "first": 1990}, {"i": 4, "year": 2023, "month": 2, "title": "Aynalar Cehennemi ve Diğer Öyküler", "author": "Edogawa Rampo", "kind": "Other fiction", "pages": null, "rating": 7.2, "first": 1926}, {"i": 5, "year": 2023, "month": 3, "title": "Taht Oyunları", "author": "George R. R. Martin", "kind": "Fantasy", "pages": 801, "rating": 9.3, "first": 1996}, {"i": 6, "year": 2023, "month": 4, "title": "Suç ve Ceza", "author": "Fyodor Dostoyevski", "kind": "Classics", "pages": 551, "rating": 9.5, "first": 1866}, {"i": 7, "year": 2023, "month": 4, "title": "Görünmeyen Ekonomist", "author": "Tim Harford", "kind": "Non-fiction", "pages": 288, "rating": null, "first": 2005}, {"i": 8, "year": 2023, "month": 5, "title": "Parlayan Sözler 1. Cilt", "author": "Brandon Sanderson", "kind": "Fantasy", "pages": 544, "rating": 8.8, "first": 2014}, {"i": 9, "year": 2023, "month": 5, "title": "Kusursuz Tanık", "author": "Ashley Elston", "kind": "Other fiction", "pages": null, "rating": null, "first": 2024}, {"i": 10, "year": 2023, "month": 6, "title": "Tutunamayanlar", "author": "Oğuz Atay", "kind": "Modern literary", "pages": 671, "rating": 9.4, "first": 1972}, {"i": 11, "year": 2023, "month": 6, "title": "Parlayan Sözler 2. Cilt", "author": "Brandon Sanderson", "kind": "Fantasy", "pages": 544, "rating": 9.2, "first": 2014}, {"i": 12, "year": 2023, "month": 7, "title": "Ay Bahçeleri", "author": "Steven Erikson", "kind": "Fantasy", "pages": 635, "rating": 8.7, "first": 1999}, {"i": 13, "year": 2023, "month": 7, "title": "Kızıl Yükseliş", "author": "Pierce Brown", "kind": "Sci-fi", "pages": 442, "rating": 8.0, "first": 2014}, {"i": 14, "year": 2023, "month": 7, "title": "Hamlet", "author": "William Shakespeare", "kind": "Classics", "pages": 188, "rating": 9.6, "first": 1603}, {"i": 15, "year": 2023, "month": 8, "title": "Middlemarch", "author": "George Eliot", "kind": "Classics", "pages": 783, "rating": 9.3, "first": 1871}, {"i": 16, "year": 2023, "month": 8, "title": "Steelheart", "author": "Brandon Sanderson", "kind": "Fantasy", "pages": 416, "rating": 8.2, "first": 2013}, {"i": 17, "year": 2023, "month": 8, "title": "Yeraltından Notlar", "author": "Fyodor Dostoyevski", "kind": "Classics", "pages": 136, "rating": 9.1, "first": 1864}, {"i": 18, "year": 2023, "month": 9, "title": "Büyük Av (Zaman Çarkı 2)", "author": "Robert Jordan", "kind": "Fantasy", "pages": 681, "rating": 8.3, "first": 1990}, {"i": 19, "year": 2023, "month": 9, "title": "Muhteşem Gatsby", "author": "F. Scott Fitzgerald", "kind": "Classics", "pages": 185, "rating": 9.0, "first": 1925}, {"i": 20, "year": 2023, "month": 10, "title": "Yenidendoğan Ejder (Zaman Çarkı 3)", "author": "Robert Jordan", "kind": "Fantasy", "pages": 670, "rating": 8.5, "first": 1991}, {"i": 21, "year": 2023, "month": 10, "title": "Velinimet Efendi Karl Marx", "author": "Deniz Yılmaz", "kind": "Non-fiction", "pages": null, "rating": null, "first": 2018}, {"i": 22, "year": 2023, "month": 11, "title": "Dar Koridor", "author": "Daron Acemoğlu & James A. Robinson", "kind": "Non-fiction", "pages": 576, "rating": null, "first": 2019}, {"i": 23, "year": 2023, "month": 12, "title": "Genç Stalin", "author": "Simon Sebag Montefiore", "kind": "Non-fiction", "pages": 470, "rating": 8.6, "first": 2007}, {"i": 24, "year": 2023, "month": 12, "title": "Tudor: The Family Story", "author": "Leanda de Lisle", "kind": "Non-fiction", "pages": 528, "rating": 7.9, "first": 2013}, {"i": 25, "year": 2024, "month": 1, "title": "Asıldıktan Sonra", "author": "Joe Abercrombie", "kind": "Fantasy", "pages": 560, "rating": 8.5, "first": 2007}, {"i": 26, "year": 2024, "month": 2, "title": "Kırmızı ve Siyah", "author": "Stendhal", "kind": "Classics", "pages": 472, "rating": 8.3, "first": 1830}, {"i": 27, "year": 2024, "month": 2, "title": "Troçki I", "author": "Isaac Deutscher", "kind": "Non-fiction", "pages": 540, "rating": null, "first": 1954}, {"i": 28, "year": 2024, "month": 3, "title": "Gölge Yükseliyor (Zaman Çarkı 4)", "author": "Robert Jordan", "kind": "Fantasy", "pages": 984, "rating": 8.4, "first": 1992}, {"i": 29, "year": 2024, "month": 4, "title": "Göğün Ateşleri (Zaman Çarkı 5)", "author": "Robert Jordan", "kind": "Fantasy", "pages": 894, "rating": 8.3, "first": 1993}, {"i": 30, "year": 2024, "month": 4, "title": "Örneklerle Kolay Ekonomi", "author": "Mahfi Eğilmez", "kind": "Non-fiction", "pages": 192, "rating": null, "first": 2012}, {"i": 31, "year": 2024, "month": 5, "title": "Bilge Adamın Korkusu", "author": "Patrick Rothfuss", "kind": "Fantasy", "pages": 1008, "rating": 9.2, "first": 2011}, {"i": 32, "year": 2024, "month": 5, "title": "Rüzgarın Adı", "author": "Patrick Rothfuss", "kind": "Fantasy", "pages": 736, "rating": 8.4, "first": 2007}, {"i": 33, "year": 2024, "month": 6, "title": "Savaş ve Barış I", "author": "Lev Tolstoy", "kind": "Classics", "pages": 648, "rating": 9.8, "first": 1869}, {"i": 34, "year": 2024, "month": 6, "title": "Altın Oğul", "author": "Pierce Brown", "kind": "Sci-fi", "pages": 464, "rating": 8.5, "first": 2015}, {"i": 35, "year": 2024, "month": 6, "title": "Bütün Şiirleri", "author": "T. S. Eliot", "kind": "Other fiction", "pages": 221, "rating": null, "first": 1963}, {"i": 36, "year": 2024, "month": 6, "title": "Bir İdam Mahkûmunun Son Günü", "author": "Victor Hugo", "kind": "Classics", "pages": 198, "rating": 8.2, "first": 1829}, {"i": 37, "year": 2024, "month": 7, "title": "Savaş ve Barış II", "author": "Lev Tolstoy", "kind": "Classics", "pages": 648, "rating": 9.6, "first": 1869}, {"i": 38, "year": 2024, "month": 7, "title": "Oathbringer 1. Cilt", "author": "Brandon Sanderson", "kind": "Fantasy", "pages": 622, "rating": 9.1, "first": 2017}, {"i": 39, "year": 2024, "month": 7, "title": "İki, Üç, Daha Fazla Vietnam", "author": "Che Guevara", "kind": "Non-fiction", "pages": null, "rating": null, "first": 1967}, {"i": 40, "year": 2024, "month": 8, "title": "Kralların Çarpışması", "author": "George R. R. Martin", "kind": "Fantasy", "pages": 761, "rating": 9.2, "first": 1998}, {"i": 41, "year": 2024, "month": 8, "title": "Oathbringer 2. Cilt", "author": "Brandon Sanderson", "kind": "Fantasy", "pages": 622, "rating": 9.2, "first": 2017}, {"i": 42, "year": 2024, "month": 9, "title": "Frankenstein", "author": "Mary Shelley", "kind": "Classics", "pages": 291, "rating": 9.0, "first": 1818}, {"i": 43, "year": 2024, "month": 9, "title": "Doğal İktisat", "author": "Robert H. Frank", "kind": "Non-fiction", "pages": 233, "rating": null, "first": 2007}, {"i": 44, "year": 2024, "month": 9, "title": "Fantastes", "author": "George MacDonald", "kind": "Fantasy", "pages": 196, "rating": null, "first": 1858}, {"i": 45, "year": 2024, "month": 9, "title": "Romeo ve Juliet", "author": "William Shakespeare", "kind": "Classics", "pages": 168, "rating": null, "first": 1597}, {"i": 46, "year": 2024, "month": 9, "title": "Macbeth", "author": "William Shakespeare", "kind": "Classics", "pages": 135, "rating": 9.0, "first": 1606}, {"i": 47, "year": 2024, "month": 10, "title": "Osmanlı Tarihi", "author": "Alphonse de Lamartine", "kind": "Non-fiction", "pages": 1080, "rating": null, "first": 1855}, {"i": 48, "year": 2024, "month": 10, "title": "İki Şehrin Hikâyesi", "author": "Charles Dickens", "kind": "Classics", "pages": 388, "rating": 8.9, "first": 1859}, {"i": 49, "year": 2024, "month": 11, "title": "Kaos Lordu (Zaman Çarkı 6)", "author": "Robert Jordan", "kind": "Fantasy", "pages": 921, "rating": 7.9, "first": 1994}, {"i": 50, "year": 2025, "month": 1, "title": "Sissoylu: Son İmparatorluk", "author": "Brandon Sanderson", "kind": "Fantasy", "pages": 541, "rating": 8.2, "first": 2006}, {"i": 51, "year": 2025, "month": 1, "title": "The Hunted", "author": "L.A. Banks", "kind": "Fantasy", "pages": 579, "rating": null, "first": 2004}, {"i": 52, "year": 2025, "month": 2, "title": "Kılıçtan Taç (Zaman Çarkı 7)", "author": "Robert Jordan", "kind": "Fantasy", "pages": 684, "rating": 7.7, "first": 1996}, {"i": 53, "year": 2025, "month": 2, "title": "Satranç", "author": "Stefan Zweig", "kind": "Classics", "pages": 112, "rating": 9.2, "first": 1942}, {"i": 54, "year": 2025, "month": 3, "title": "Hançer Yolu (Zaman Çarkı 8)", "author": "Robert Jordan", "kind": "Fantasy", "pages": 608, "rating": 7.4, "first": 1998}, {"i": 55, "year": 2025, "month": 4, "title": "Anna Karenina", "author": "Lev Tolstoy", "kind": "Classics", "pages": 864, "rating": 9.9, "first": 1878}, {"i": 56, "year": 2025, "month": 5, "title": "Sabah Yıldızı", "author": "Pierce Brown", "kind": "Sci-fi", "pages": 672, "rating": 8.5, "first": 2016}, {"i": 57, "year": 2025, "month": 5, "title": "Cehennemlik Yürek", "author": "Clive Barker", "kind": "Other fiction", "pages": 176, "rating": 8.3, "first": 1986}, {"i": 58, "year": 2025, "month": 5, "title": "Othello", "author": "William Shakespeare", "kind": "Classics", "pages": 176, "rating": null, "first": 1604}, {"i": 59, "year": 2025, "month": 5, "title": "Julius Caesar", "author": "William Shakespeare", "kind": "Classics", "pages": 136, "rating": null, "first": 1599}, {"i": 60, "year": 2025, "month": 6, "title": "Kapital Cilt 1", "author": "Karl Marx", "kind": "Non-fiction", "pages": 1152, "rating": null, "first": 1867}, {"i": 61, "year": 2025, "month": 6, "title": "Kışın Yüreği (Zaman Çarkı 9)", "author": "Robert Jordan", "kind": "Fantasy", "pages": 668, "rating": 7.6, "first": 2000}, {"i": 62, "year": 2025, "month": 7, "title": "A Feast for Crows", "author": "George R. R. Martin", "kind": "Fantasy", "pages": 800, "rating": 9.6, "first": 2005}, {"i": 63, "year": 2025, "month": 7, "title": "Türk Solu", "author": "Hüseyin Anıl", "kind": "Non-fiction", "pages": null, "rating": null, "first": null}, {"i": 64, "year": 2025, "month": 7, "title": "Oyunlarla Yaşayanlar", "author": "Oğuz Atay", "kind": "Modern literary", "pages": 108, "rating": 8.2, "first": 1985}, {"i": 65, "year": 2025, "month": 8, "title": "Kargalar Meclisi", "author": "Leigh Bardugo", "kind": "Fantasy", "pages": 512, "rating": null, "first": 2015}, {"i": 66, "year": 2025, "month": 8, "title": "Emma", "author": "Jane Austen", "kind": "Classics", "pages": 457, "rating": 9.3, "first": 1815}, {"i": 67, "year": 2025, "month": 8, "title": "Martin Eden", "author": "Jack London", "kind": "Classics", "pages": 411, "rating": 9.1, "first": 1909}, {"i": 68, "year": 2025, "month": 9, "title": "Kızıl Çar'ın Sarayı", "author": "Simon Sebag Montefiore", "kind": "Non-fiction", "pages": 785, "rating": 8.2, "first": 2003}, {"i": 69, "year": 2025, "month": 9, "title": "Patlayan Kuyrukluyıldızlar: Ekspresyonist Öyküler", "author": "(yazar belirsiz)", "kind": "Modern literary", "pages": 96, "rating": null, "first": null}, {"i": 70, "year": 2025, "month": 10, "title": "Kralların Son Çaresi", "author": "Joe Abercrombie", "kind": "Fantasy", "pages": 663, "rating": 9.7, "first": 2008}, {"i": 71, "year": 2025, "month": 10, "title": "José Mourinho", "author": "Robert Beasley", "kind": "Non-fiction", "pages": 322, "rating": null, "first": 2016}, {"i": 72, "year": 2025, "month": 11, "title": "Savaş Ritmi 1. Cilt", "author": "Brandon Sanderson", "kind": "Fantasy", "pages": 568, "rating": 9.1, "first": 2020}, {"i": 73, "year": 2025, "month": 11, "title": "Sevgiliye Mektuplar", "author": "Rosa Luxemburg", "kind": "Non-fiction", "pages": 335, "rating": null, "first": null}, {"i": 74, "year": 2025, "month": 11, "title": "Üç Ölüm", "author": "Lev Tolstoy", "kind": "Classics", "pages": 116, "rating": 8.6, "first": 1859}, {"i": 75, "year": 2025, "month": 12, "title": "Savaş Ritmi 2. Cilt", "author": "Brandon Sanderson", "kind": "Fantasy", "pages": 568, "rating": 9.3, "first": 2020}, {"i": 76, "year": 2025, "month": 12, "title": "Maymunlar Gezegeni", "author": "Pierre Boulle", "kind": "Sci-fi", "pages": 192, "rating": null, "first": 1963}, {"i": 77, "year": 2026, "month": 1, "title": "Troçki II", "author": "Isaac Deutscher", "kind": "Non-fiction", "pages": 490, "rating": null, "first": 1959}, {"i": 78, "year": 2026, "month": 1, "title": "Benim Adım Kırmızı", "author": "Orhan Pamuk", "kind": "Modern literary", "pages": 536, "rating": 9.0, "first": 1998}, {"i": 79, "year": 2026, "month": 2, "title": "Babil", "author": "R.F. Kuang", "kind": "Fantasy", "pages": 577, "rating": 8.7, "first": 2022}, {"i": 80, "year": 2026, "month": 3, "title": "Alacakaranlık Kavşağı (Zaman Çarkı 10)", "author": "Robert Jordan", "kind": "Fantasy", "pages": 704, "rating": 7.8, "first": 2003}, {"i": 81, "year": 2026, "month": 3, "title": "Beyaz Zambaklar Ülkesinde", "author": "Grigoriy Petrov", "kind": "Non-fiction", "pages": 200, "rating": 8.3, "first": 1910}, {"i": 82, "year": 2026, "month": 4, "title": "Tehlikeli Oyunlar", "author": "Oğuz Atay", "kind": "Modern literary", "pages": 490, "rating": 8.9, "first": 1973}, {"i": 83, "year": 2026, "month": 5, "title": "Düş Hançeri (Zaman Çarkı 11)", "author": "Robert Jordan", "kind": "Fantasy", "pages": 832, "rating": 7.9, "first": 2005}, {"i": 84, "year": 2026, "month": 6, "title": "Kapital ve İdeoloji", "author": "Thomas Piketty", "kind": "Non-fiction", "pages": 1171, "rating": null, "first": 2019}, {"i": 85, "year": 2026, "month": 6, "title": "Viagra Günlükleri", "author": "Barbara Rose Brooker", "kind": "Modern literary", "pages": 312, "rating": null, "first": 2006}, {"i": 86, "year": 2026, "month": 7, "title": "Gizli Tarih", "author": "Donna Tartt", "kind": "Modern literary", "pages": 608, "rating": null, "first": 1992}, {"i": 87, "year": 2026, "month": 7, "title": "Demir Altın", "author": "Pierce Brown", "kind": "Sci-fi", "pages": 672, "rating": null, "first": 2018}, {"i": 88, "year": 2026, "month": 8, "title": "A Dance with Dragons", "author": "George R. R. Martin", "kind": "Fantasy", "pages": 1040, "rating": 8.7, "first": 2011}, {"i": 89, "year": 2026, "month": 8, "title": "Sarı Yüz", "author": "R.F. Kuang", "kind": "Modern literary", "pages": 352, "rating": 9.2, "first": 2023}, {"i": 90, "year": 2026, "month": 9, "title": "Şeytanlar", "author": "Joe Abercrombie", "kind": "Fantasy", "pages": 547, "rating": 8.0, "first": 2025}, {"i": 91, "year": 2026, "month": 9, "title": "Kan Meridyeni", "author": "Cormac McCarthy", "kind": "Modern literary", "pages": 354, "rating": 9.7, "first": 1985}, {"i": 92, "year": 2026, "month": 10, "title": "Ecinniler", "author": "Fyodor Dostoyevski", "kind": "Classics", "pages": 632, "rating": 9.1, "first": 1872}, {"i": 93, "year": 2026, "month": 10, "title": "Kral Lear", "author": "William Shakespeare", "kind": "Classics", "pages": 192, "rating": null, "first": 1606}, {"i": 94, "year": 2026, "month": 11, "title": "Fırtına Toplanıyor (Zaman Çarkı 12)", "author": "Robert Jordan & Brandon Sanderson", "kind": "Fantasy", "pages": 824, "rating": 8.4, "first": 2009}, {"i": 95, "year": 2026, "month": 11, "title": "İnsan Nedir?", "author": "Mark Twain", "kind": "Non-fiction", "pages": 165, "rating": null, "first": 1906}], "tests": [{"hypothesis": "H1", "claim": "Classics are rated higher than fantasy", "test": "Mann-Whitney U, one-sided", "n": "19 vs 31", "estimate": "medians 9.1 vs 8.5", "effect": 0.75, "p": 0.00152, "robustness": "without Wheel of Time: n = 19 vs 19, medians 9.1 vs 9.1, p = 0.1037", "p_bonferroni": 0.0076, "significant_at_0.05_after_bonferroni": true}, {"hypothesis": "H2", "claim": "More books per month in summer (Jun-Aug)", "test": "randomisation test on 47 months, one-sided", "n": "12 summer vs 35 other months", "estimate": "+0.73 books/month", "effect": 0.73, "p": 0.0148, "robustness": "exploratory Jun-Sep window (chosen after seeing the EDA): +0.88 books/month, p = 0.0012", "p_bonferroni": 0.074, "significant_at_0.05_after_bonferroni": false}, {"hypothesis": "H3", "claim": "Same kind of book read back-to-back more than chance", "test": "randomisation test on reading order (10,000 shuffles), one-sided", "n": "96 books, 95 consecutive pairs", "estimate": "20 same-kind pairs vs 22.4 expected", "effect": 0.89, "p": 0.77342, "robustness": "ignoring pairs from the same series: 18 vs 20.4 expected, p = 0.7727", "p_bonferroni": 1.0, "significant_at_0.05_after_bonferroni": false}, {"hypothesis": "H4", "claim": "Turkish originals vs translations differ in rating", "test": "Mann-Whitney U, two-sided", "n": "4 vs 58", "estimate": "medians 8.95 vs 8.7", "effect": 0.55, "p": 0.74126, "robustness": "only 4 rated Turkish originals: very low power, a null result says little", "p_bonferroni": 1.0, "significant_at_0.05_after_bonferroni": false}, {"hypothesis": "H5", "claim": "Older works get different ratings", "test": "Spearman correlation, two-sided", "n": "65 books", "estimate": "rho = 0.20", "effect": 0.2, "p": 0.1065, "robustness": "age is tangled with 'classic': without classics rho = -0.24, p = 0.11", "p_bonferroni": 0.5325, "significant_at_0.05_after_bonferroni": false}], "facts": {"books": 96, "months": 47, "per_month": 2.0425531914893615, "pages": 47000, "rated": 65, "median_rating": 8.7}}</script>
+<script>
+{
+const D = JSON.parse(document.getElementById('data').textContent);
+const KIND = {Fantasy:'var(--fantasy)',Classics:'var(--classics)','Non-fiction':'var(--nonfiction)','Modern literary':'var(--modern)','Sci-fi':'var(--scifi)','Other fiction':'var(--other)'};
+const MON = ['','Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const RAMP = ['#cce3fd','#9dc8f7','#6aabf1','#338ced','#2370cd','#1757ac','#0e3d7e'];
+const rmin = 7.2, rmax = 9.9;
+const rateCol = r => RAMP[Math.min(RAMP.length-1, Math.floor((r - rmin) / (rmax - rmin + 1e-9) * RAMP.length))];
+const maxP = Math.max(...D.books.map(b => b.pages || 0));
+const kase = document.getElementById('case'), read = document.getElementById('read');
+let mode = 'kind';
+
+const years = [...new Set(D.books.map(b => b.year))];
+kase.innerHTML = years.map(y => {
+  const bs = D.books.filter(b => b.year === y);
+  let last = 0, html = '';
+  bs.forEach(b => { if (last && b.month !== last) html += '<span class="gap" aria-hidden="true"></span>'; last = b.month;
+    const h = b.pages ? 38 + 112 * b.pages / maxP : 80;
+    html += `<button class="sp${b.pages ? '' : ' nopages'}" data-i="${b.i}" style="height:${h.toFixed(0)}px" aria-label="${esc(b.title)}, ${esc(b.author)}"></button>`; });
+  return `<div class="shelf"><div class="yr">${y}</div><div class="row">${html}</div></div>`;
+}).join('');
+const spines = [...kase.querySelectorAll('.sp')];
+
+function paint() {
+  spines.forEach(s => { const b = D.books[s.dataset.i];
+    s.classList.toggle('unrated', mode === 'rating' && b.rating == null);
+    s.style.backgroundColor = mode === 'kind' ? KIND[b.kind] : (b.rating == null ? '' : rateCol(b.rating)); });
+  const leg = document.getElementById('legend');
+  if (mode === 'kind') {
+    const cnt = {}; D.books.forEach(b => cnt[b.kind] = (cnt[b.kind] || 0) + 1);
+    leg.innerHTML = Object.keys(KIND).map(k => `<span><i style="background:${KIND[k]}"></i>${k} (${cnt[k] || 0})</span>`).join('') + '<span>faded: length unknown</span>';
+  } else {
+    leg.innerHTML = `<span><i style="background:${RAMP[0]}"></i>7.2</span>` + RAMP.slice(1, -1).map(c => `<i style="background:${c}"></i>`).join('') +
+      `<span><i style="background:${RAMP[RAMP.length-1]}"></i>9.9</span><span><i style="box-shadow:inset 0 0 0 2px var(--other)"></i>not rated (${D.books.filter(b => b.rating == null).length})</span>`;
+  }
+}
+function show(s) {
+  spines.forEach(x => x.classList.toggle('on', x === s));
+  const b = D.books[s.dataset.i];
+  read.innerHTML = `<b>${esc(b.title)}</b><br>${esc(b.author)} · ${MON[b.month]} ${b.year} · ${esc(b.kind)}<br>` +
+    `${b.pages ? esc(b.pages) + ' pages' : 'length unknown'} · ${b.rating == null ? 'not rated' : 'my rating ' + esc(b.rating.toFixed(1)) + ' / 10'}` +
+    `${b.first ? ' · first published ' + esc(b.first) : ''}`;
+}
+spines.forEach(s => { s.addEventListener('mouseenter', () => show(s)); s.addEventListener('focus', () => show(s)); s.addEventListener('click', () => show(s)); });
+const bk = document.getElementById('byKind'), br = document.getElementById('byRating');
+bk.addEventListener('click', () => { mode = 'kind'; bk.setAttribute('aria-pressed', 'true'); br.setAttribute('aria-pressed', 'false'); paint(); });
+br.addEventListener('click', () => { mode = 'rating'; br.setAttribute('aria-pressed', 'true'); bk.setAttribute('aria-pressed', 'false'); paint(); });
+paint();
+
+const F = D.facts;
+document.getElementById('facts').innerHTML = [
+  [F.books, 'books finished'], [F.months, 'months'], [F.per_month.toFixed(1), 'books a month'],
+  [F.pages.toLocaleString('en-US'), 'pages, by work length'], [F.median_rating.toFixed(1), 'median rating of ' + F.rated]]
+  .map(([v, l]) => `<div><b>${esc(v)}</b>${esc(l)}</div>`).join('');
+document.getElementById('habit').textContent =
+  `${F.books} books in ${F.months} months is about two a month, and only one month (December 2024) passed without a finished book.`;
+
+const T = Object.fromEntries(D.tests.map(t => [t.hypothesis, t]));
+const pf = p => p < 0.001 ? 'p < 0.001' : 'p = ' + p.toFixed(3);
+document.getElementById('h1p').textContent = 'corrected ' + pf(T.H1.p_bonferroni);
+document.getElementById('h1rob').textContent = T.H1.robustness.split(', ').pop();
+document.getElementById('h2est').textContent = T.H2.estimate;
+document.getElementById('h2p').textContent = 'corrected ' + pf(T.H2.p_bonferroni);
+document.getElementById('h2rob').textContent = T.H2.robustness.split(', ').pop();
+document.getElementById('h3text').textContent = `I read ${T.H3.estimate}. If anything I alternate a little more than chance, though not significantly; the same holds when pairs from one series are ignored.`;
+document.getElementById('h4est').textContent = T.H4.estimate;
+document.getElementById('h4p').textContent = 'corrected ' + pf(T.H4.p_bonferroni);
+const Q = {H1:'Classics rated higher than fantasy',H2:'More books per month in summer (Jun–Aug)',H3:'Same kind read back-to-back',H4:'Turkish originals vs translations',H5:'Older works rated differently'};
+document.querySelector('#tests tbody').innerHTML = D.tests.map(t =>
+  `<tr><td><b>${esc(t.hypothesis)}</b> ${esc(Q[t.hypothesis])}</td><td>${esc(t.test)}</td><td>${esc(t.estimate)}</td><td class="n">${esc(pf(t.p_bonferroni))}${t['significant_at_0.05_after_bonferroni'] ? ' ✓' : ''}</td><td>${esc(t.robustness)}</td></tr>`).join('');
+}
+</script>
+</body>
+</html>

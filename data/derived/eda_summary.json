@@ -1,0 +1,93 @@
+{
+  "n_books": 96,
+  "n_rated": 65,
+  "books_per_month_mean": 2.04,
+  "months_without_book": 1,
+  "books_by_season": {
+    "Summer": 31,
+    "Autumn": 26,
+    "Spring": 20,
+    "Winter": 19
+  },
+  "rating": {
+    "n": 65,
+    "mean": 8.72,
+    "median": 8.7,
+    "sd": 0.63,
+    "q1": 8.3,
+    "q3": 9.2,
+    "min": 7.2,
+    "max": 9.9,
+    "skew": -0.23,
+    "sturges_bins": 8
+  },
+  "rating_by_group": {
+    "Classics": {
+      "n": 19,
+      "median": 9.1
+    },
+    "Modern literary": {
+      "n": 6,
+      "median": 9.1
+    },
+    "Fantasy": {
+      "n": 31,
+      "median": 8.5
+    }
+  },
+  "wot": {
+    "ratings": [
+      8.0,
+      8.3,
+      8.5,
+      8.4,
+      8.3,
+      7.9,
+      7.7,
+      7.4,
+      7.6,
+      7.8,
+      7.9,
+      8.4
+    ],
+    "spearman": -0.39,
+    "p": 0.205
+  },
+  "missing": {
+    "n_missing": 31,
+    "share_rated_by_category": {
+      "Novel": 0.88,
+      "Non-fiction": 0.19,
+      "Drama": 0.43,
+      "Stories": 0.67,
+      "Poetry": 0.0
+    },
+    "share_rated_by_year": {
+      "2023": 0.76,
+      "2024": 0.68,
+      "2025": 0.63,
+      "2026": 0.63
+    },
+    "fisher_novel_vs_other_p": 8.954902541305218e-09
+  },
+  "pages": {
+    "n": 91,
+    "median": 544.0,
+    "q1": 289.5,
+    "q3": 671.5,
+    "spearman_with_rating": -0.06,
+    "p": 0.65
+  },
+  "countries": {
+    "USA": 44,
+    "UK": 24,
+    "Turkey": 8,
+    "Russia": 8,
+    "France": 5,
+    "Germany": 3,
+    "Japan": 1,
+    "Canada": 1,
+    "Argentina": 1,
+    "Austria": 1
+  }
+}
