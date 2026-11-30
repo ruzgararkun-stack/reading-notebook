@@ -1,6 +1,8 @@
 # Four years of reading (2023–2026) — DSA 210 project
 
-**Presentation:** [`index.html`](index.html), a one-page site with an interactive bookshelf of all 96 books and the findings. On GitHub: *Settings → Pages → Deploy from a branch → main / (root)*.
+**Live site:** https://ruzgararkun-stack.github.io/reading-notebook/
+
+**Presentation:** [`index.html`](index.html), a one-page site with an interactive bookshelf of all 96 books and the findings.
 
 Rebuild everything: `python src/eda.py && python src/hypothesis_tests.py && python src/build_site.py`
 
